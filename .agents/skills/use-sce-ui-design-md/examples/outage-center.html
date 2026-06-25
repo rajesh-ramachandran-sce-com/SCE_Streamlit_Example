@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Outage Center — SCE</title>
+    <link rel="stylesheet" href="../assets/tokens.css" />
+    <link rel="stylesheet" href="../assets/components.css" />
+  </head>
+  <body class="sce-app">
+    <header class="sce-header">
+      <div class="sce-container sce-header__inner">
+        <a class="sce-header__brand" href="/"
+          ><img src="../assets/brand/logo.svg" alt="Southern California Edison"
+        /></a>
+        <nav class="sce-nav">
+          <a class="sce-nav-link" href="/residential">Residential</a>
+          <a class="sce-nav-link" href="/business">Business</a>
+          <a class="sce-nav-link is-active" href="/outage" aria-current="page">Outage Center</a>
+        </nav>
+        <div class="sce-header__actions">
+          <button class="sce-icon-btn" aria-label="Search">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </button>
+          <span class="sce-avatar"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" /></svg
+            ><span class="sce-avatar__badge">2</span></span
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="sce-container sce-stack sce-section">
+      <section class="sce-hero">
+        <h1 class="sce-hero__title">Report a Power Outage</h1>
+        <p class="sce-hero__subtitle">
+          Let us know if your power is out. Sharing your location and a photo helps our crews
+          respond faster.
+        </p>
+      </section>
+
+      <div class="sce-card-grid">
+        <article class="sce-card sce-stat-card">
+          <div class="sce-stat-card__head">
+            <span class="sce-stat-card__icon sce-ico--brand"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg></span
+            ><span class="sce-stat-card__label">Active Outages</span>
+          </div>
+          <div class="sce-stat-card__value">6</div>
+          <p class="sce-stat-card__sub">Across your service area</p>
+          <a class="sce-btn sce-btn--outline sce-btn--block" href="#">View details</a>
+        </article>
+        <article class="sce-card sce-stat-card">
+          <div class="sce-stat-card__head">
+            <span class="sce-stat-card__icon sce-ico--info"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg></span
+            ><span class="sce-stat-card__label">Customers Affected</span>
+          </div>
+          <div class="sce-stat-card__value">3,207</div>
+          <p class="sce-stat-card__sub">Currently without power</p>
+          <a class="sce-btn sce-btn--outline sce-btn--block" href="#">Get alerts</a>
+        </article>
+        <article class="sce-card sce-stat-card">
+          <div class="sce-stat-card__head">
+            <span class="sce-stat-card__icon sce-ico--success"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" /></svg></span
+            ><span class="sce-stat-card__label">Avg. Restoration</span>
+          </div>
+          <div class="sce-stat-card__value">2h 45m</div>
+          <p class="sce-stat-card__sub">Estimated time to restore</p>
+          <a class="sce-btn sce-btn--outline sce-btn--block" href="#">Track status</a>
+        </article>
+        <article class="sce-card sce-stat-card">
+          <div class="sce-stat-card__head">
+            <span class="sce-stat-card__icon sce-ico--danger"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" /></svg></span
+            ><span class="sce-stat-card__label">My Service</span>
+          </div>
+          <span class="sce-badge sce-badge--success">Power On</span>
+          <p class="sce-stat-card__sub">No outages reported at your address.</p>
+          <a class="sce-btn sce-btn--primary sce-btn--block" href="#">Report an outage</a>
+        </article>
+      </div>
+
+      <div class="sce-two-col">
+        <section class="sce-card">
+          <h2 class="sce-section-title">Report an Outage</h2>
+          <p class="sce-form__intro">
+            Tell us what's happening. Fields marked with <span class="sce-required">*</span> are
+            required.
+          </p>
+          <div
+            class="sce-callout sce-callout--warning"
+            role="alert"
+            style="margin-top: var(--sce-spacing-5)"
+          >
+            <span class="sce-callout__icon"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+                />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" /></svg
+            ></span>
+            <p class="sce-callout__body">
+              If you see a downed power line or smell gas, leave the area immediately and call 911.
+            </p>
+          </div>
+          <form class="sce-form" style="margin-top: var(--sce-spacing-5)">
+            <div class="sce-form__grid">
+              <div class="sce-field">
+                <label class="sce-label" for="addr"
+                  >Address or location <span class="sce-required">*</span></label
+                >
+                <input class="sce-input" id="addr" placeholder="123 Main St, Irvine, CA" required />
+              </div>
+              <button class="sce-btn sce-btn--outline" type="button">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  width="16"
+                  height="16"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="22" y1="12" x2="18" y2="12" />
+                  <line x1="6" y1="12" x2="2" y2="12" />
+                  <line x1="12" y1="6" x2="12" y2="2" />
+                  <line x1="12" y1="22" x2="12" y2="18" /></svg
+                >Use my location
+              </button>
+              <div class="sce-field">
+                <label class="sce-label" for="zip"
+                  >ZIP code <span class="sce-required">*</span></label
+                >
+                <input
+                  class="sce-input"
+                  id="zip"
+                  placeholder="92604"
+                  inputmode="numeric"
+                  required
+                />
+              </div>
+            </div>
+            <div class="sce-field">
+              <label class="sce-label" for="type"
+                >What are you experiencing? <span class="sce-required">*</span></label
+              >
+              <select class="sce-select" id="type" required>
+                <option value="" disabled selected>Select an outage type</option>
+                <option>Full outage</option>
+                <option>Partial outage</option>
+                <option>Flickering lights</option>
+              </select>
+            </div>
+            <button class="sce-btn sce-btn--primary" type="submit">Submit report</button>
+          </form>
+        </section>
+
+        <div class="sce-stack">
+          <aside class="sce-card">
+            <h2 class="sce-card__title">Before you report</h2>
+            <ul class="sce-list">
+              <li>Check your circuit breakers and main panel first.</li>
+              <li>Have your account number or service address handy.</li>
+              <li>Never touch or approach a downed power line.</li>
+              <li>Sign up for text alerts to track restoration progress.</li>
+            </ul>
+          </aside>
+          <aside class="sce-callout sce-callout--info">
+            <div>
+              <h3 class="sce-callout__title">Medical baseline customer?</h3>
+              <p class="sce-callout__body">
+                If you rely on electricity for medical equipment, call our priority line at
+                <a class="sce-link" href="tel:18006554555">1-800-655-4555</a> for immediate
+                assistance.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

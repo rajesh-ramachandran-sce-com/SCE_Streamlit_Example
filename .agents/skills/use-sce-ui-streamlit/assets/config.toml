@@ -1,0 +1,33 @@
+# SCE Design System 1.7 — Streamlit native theme
+# ---------------------------------------------------------------------------
+# Copy this file to `.streamlit/config.toml` in your project root. It themes the
+# parts of Streamlit that CSS can't reach reliably (primary color, base font,
+# default radius), so the native chrome matches before any custom CSS loads.
+# Pair it with `inject_sce_theme()` from sce_theme.py for full coverage.
+#
+# Values are SCE tokens. Do not substitute raw colors of your own.
+
+[theme]
+# Edison Yellow — the brand/primary action color (--sce-brand)
+primaryColor = "#FED141"
+# Page surface (--sce-surface-secondary) and card/sidebar surface (--sce-surface-primary)
+backgroundColor = "#FAFAFA"
+secondaryBackgroundColor = "#FFFFFF"
+# Primary text (--sce-text-primary)
+textColor = "#101820"
+# Link color (--sce-link)
+linkColor = "#1A76C5"
+# Brand typeface — Open Sans (loaded via the font face below)
+font = "Open Sans"
+# Corner radius token (--sce-radius-md = 8px); Streamlit accepts a CSS size or
+# one of: none, small, medium, large, full.
+baseRadius = "0.5rem"
+# Token border color (--sce-edison-light-gray-300)
+borderColor = "#E3E3E3"
+
+# Open Sans from Google Fonts (matches the @import in sce_theme.py).
+[[theme.fontFaces]]
+family = "Open Sans"
+url = "https://fonts.gstatic.com/s/opensans/v40/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsg-1x4gaVIUwaEQbjB_mQ.woff2"
+weight = "300 800"
+style = "normal"

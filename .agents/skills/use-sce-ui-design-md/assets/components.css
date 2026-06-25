@@ -1,0 +1,573 @@
+/* SCE Design System 1.7 — Component patterns (framework-free).
+   ---------------------------------------------------------------------------
+   Reusable, token-only component classes built entirely on tokens.css custom
+   properties. Drop into ANY stack — plain HTML, Django/Jinja, Rails, PHP, or a
+   JS framework. Every value is a var(--sce-*); there is not one raw color,
+   off-grid space, or off-scale size here, so it passes the conformance checker.
+
+   Usage:
+     <link rel="stylesheet" href="tokens.css" />      <!-- variables first -->
+     <link rel="stylesheet" href="components.css" />   <!-- then components  -->
+
+   See ../reference/patterns.md for the HTML recipes (and a full assembled
+   "Outage Center" page) that use these classes.
+   ========================================================================= */
+
+:root {
+  --sce-page-max: 1200px; /* page content max width (layout constraint, not a token) */
+
+  /* Accent theme hook -------------------------------------------------------
+     The "lead accent" the components use for emphasis (nav underline, hero
+     gradient wash, the rule before an H1). Defaults to the SCE brand yellow,
+     so anything that doesn't opt in looks exactly as before.
+
+     INTERNAL apps may lead with a different on-brand accent family by adding
+     one `.sce-theme--*` class to the `.sce-app` element (presets below) — or
+     by setting these three vars to any accent scale from tokens.css. Every
+     value still resolves to a token, so the checker stays green.
+     EXTERNAL-facing apps keep the default (brand yellow). Status colors
+     (success/danger/warning/info) and the primary CTA never re-theme. */
+  --sce-accent: var(--sce-brand); /* emphasis fill */
+  --sce-accent-strong: var(--sce-edison-yellow-600); /* hover / pressed accent */
+  --sce-accent-soft: var(--sce-edison-yellow-100); /* tinted hero / section wash */
+}
+
+/* Internal-app accent presets — one class on `.sce-app` re-leads the accent.
+   e.g. <body class="sce-app sce-theme--pacific">. Pick the family that fits
+   the app's job; keep it consistent across the app's screens. */
+.sce-app.sce-theme--pacific {
+  --sce-accent: var(--sce-pacific-600);
+  --sce-accent-strong: var(--sce-pacific-700);
+  --sce-accent-soft: var(--sce-pacific-50);
+}
+.sce-app.sce-theme--peacock {
+  --sce-accent: var(--sce-peacock-600);
+  --sce-accent-strong: var(--sce-peacock-700);
+  --sce-accent-soft: var(--sce-peacock-50);
+}
+.sce-app.sce-theme--plum {
+  --sce-accent: var(--sce-plum-600);
+  --sce-accent-strong: var(--sce-plum-700);
+  --sce-accent-soft: var(--sce-plum-50);
+}
+.sce-app.sce-theme--seaglass {
+  --sce-accent: var(--sce-seaglass-700);
+  --sce-accent-strong: var(--sce-seaglass-800);
+  --sce-accent-soft: var(--sce-seaglass-50);
+}
+
+/* Base ---------------------------------------------------------------------- */
+/* Border-box everywhere so padding/borders never add to an element's width and
+   push it past its grid/flex column (the usual cause of boxes "bleeding" out of
+   alignment). Scoped under .sce-app so it can't disturb a host app's own reset. */
+.sce-app,
+.sce-app *,
+.sce-app *::before,
+.sce-app *::after {
+  box-sizing: border-box;
+}
+
+.sce-app {
+  font-family: var(--sce-font-sans);
+  color: var(--sce-text-primary);
+  background: var(--sce-surface-secondary);
+}
+.sce-container {
+  width: 100%;
+  max-width: var(--sce-page-max);
+  margin: 0 auto;
+  padding-left: var(--sce-spacing-6);
+  padding-right: var(--sce-spacing-6);
+}
+
+/* Grid/flex children default to min-width:auto, which lets wide content (long
+   text, inputs) refuse to shrink and overflow the track. Reset it so columns
+   stay within their container. */
+.sce-card-grid > *,
+.sce-two-col > *,
+.sce-form__grid > * {
+  min-width: 0;
+}
+
+/* Visible focus for every interactive element (WCAG 2.4.7) ------------------ */
+.sce-btn:focus-visible,
+.sce-icon-btn:focus-visible,
+.sce-input:focus-visible,
+.sce-select:focus-visible,
+.sce-nav-link:focus-visible,
+.sce-link:focus-visible {
+  outline: 2px solid var(--sce-link);
+  outline-offset: 2px;
+}
+
+/* Header & navigation ------------------------------------------------------- */
+.sce-header {
+  background: var(--sce-surface-primary);
+  border-bottom: 1px solid var(--sce-edison-light-gray-300);
+}
+.sce-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sce-spacing-6);
+  min-height: 72px;
+}
+.sce-header__brand {
+  display: inline-flex;
+  align-items: center;
+}
+.sce-header__brand img {
+  display: block;
+  height: 40px;
+}
+
+.sce-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--sce-spacing-8);
+}
+.sce-nav-link {
+  display: inline-block;
+  padding: var(--sce-spacing-2) 0;
+  font-size: var(--sce-font-size-body);
+  font-weight: 700;
+  color: var(--sce-text-primary);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+.sce-nav-link:hover {
+  color: var(--sce-link);
+}
+.sce-nav-link.is-active {
+  border-bottom-color: var(--sce-accent);
+}
+
+.sce-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sce-spacing-4);
+}
+.sce-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--sce-radius-xl);
+  background: transparent;
+  color: var(--sce-text-primary);
+  cursor: pointer;
+}
+.sce-icon-btn:hover {
+  background: var(--sce-surface-tertiary);
+}
+
+/* Avatar with notification count */
+.sce-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--sce-edison-cool-gray-500);
+  border-radius: var(--sce-radius-xl);
+  background: var(--sce-surface-primary);
+  color: var(--sce-text-secondary);
+}
+.sce-avatar__badge {
+  position: absolute;
+  top: calc(-1 * var(--sce-spacing-1));
+  right: calc(-1 * var(--sce-spacing-1));
+  min-width: 20px;
+  height: 20px;
+  padding: 0 var(--sce-spacing-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--sce-radius-xl);
+  background: var(--sce-danger);
+  color: var(--sce-surface-primary);
+  font-size: var(--sce-font-size-caption);
+  font-weight: 700;
+  line-height: var(--sce-line-height-caption);
+}
+
+/* Hero banner --------------------------------------------------------------- */
+.sce-hero {
+  background: linear-gradient(90deg, var(--sce-accent-soft), var(--sce-surface-secondary));
+  border-radius: var(--sce-radius-lg);
+  padding: var(--sce-spacing-8) var(--sce-spacing-10);
+}
+.sce-hero__title {
+  display: flex;
+  align-items: center;
+  gap: var(--sce-spacing-4);
+  margin: 0;
+  font-size: var(--sce-font-size-h1);
+  line-height: var(--sce-line-height-h1);
+  letter-spacing: 3px;
+  font-weight: 700;
+  color: var(--sce-text-primary);
+}
+/* Left brand accent bar (the rule before the heading; follows --sce-accent) */
+.sce-hero__title::before {
+  content: "";
+  width: 6px;
+  align-self: stretch;
+  background: var(--sce-accent);
+  border-radius: var(--sce-radius-sm);
+}
+.sce-hero__subtitle {
+  margin: var(--sce-spacing-3) 0 0;
+  font-size: var(--sce-font-size-body);
+  line-height: var(--sce-line-height-body);
+  color: var(--sce-text-secondary);
+}
+
+/* Card ---------------------------------------------------------------------- */
+.sce-card {
+  background: var(--sce-surface-primary);
+  border: 1px solid var(--sce-edison-light-gray-300);
+  border-radius: var(--sce-radius-lg);
+  box-shadow: var(--sce-shadow-xs);
+  padding: var(--sce-spacing-6);
+}
+.sce-card__title {
+  margin: 0 0 var(--sce-spacing-4);
+  font-size: var(--sce-font-size-h4);
+  line-height: var(--sce-line-height-h4);
+  font-weight: 700;
+  color: var(--sce-text-primary);
+}
+
+/* Card grid (the row of metric cards) */
+.sce-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--sce-spacing-6);
+}
+
+/* Two-column content (main form + sidebar) */
+.sce-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--sce-spacing-6);
+  align-items: start;
+}
+@media (max-width: 768px) {
+  .sce-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Stat / metric card -------------------------------------------------------- */
+.sce-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sce-spacing-3);
+}
+.sce-stat-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--sce-spacing-2);
+}
+.sce-stat-card__icon {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  color: var(--sce-edison-gray);
+}
+.sce-stat-card__label {
+  font-size: var(--sce-font-size-body);
+  line-height: var(--sce-line-height-body);
+  font-weight: 600;
+  color: var(--sce-text-primary);
+}
+.sce-stat-card__value {
+  font-size: var(--sce-font-size-h1);
+  line-height: var(--sce-line-height-h1);
+  font-weight: 700;
+  color: var(--sce-text-primary);
+}
+.sce-stat-card__sub {
+  font-size: var(--sce-font-size-sm);
+  line-height: var(--sce-line-height-sm);
+  color: var(--sce-text-secondary);
+}
+.sce-stat-card .sce-btn {
+  margin-top: var(--sce-spacing-2);
+}
+.sce-stat-card .sce-badge {
+  align-self: flex-start;
+} /* compact pill, not full width */
+
+/* Buttons ------------------------------------------------------------------- */
+.sce-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sce-spacing-2);
+  min-height: 48px; /* touch target */
+  padding: var(--sce-spacing-3) var(--sce-spacing-5);
+  border: 1px solid transparent;
+  border-radius: var(--sce-radius-md);
+  font-family: var(--sce-font-sans);
+  font-size: var(--sce-font-size-sm);
+  font-weight: 700;
+  line-height: var(--sce-line-height-sm);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    color 150ms ease-out;
+}
+.sce-btn--block {
+  width: 100%;
+}
+
+/* Primary — Edison Yellow, black, bold, uppercase */
+.sce-btn--primary {
+  background: var(--sce-brand);
+  color: var(--sce-brand-foreground);
+  text-transform: uppercase;
+}
+.sce-btn--primary:hover {
+  background: var(--sce-edison-yellow-600);
+}
+
+/* Outline — white field, link-blue label (View Details / Get Alerts / Track Status) */
+.sce-btn--outline {
+  background: var(--sce-surface-primary);
+  border-color: var(--sce-edison-light-gray-500);
+  color: var(--sce-link);
+  text-transform: uppercase;
+}
+.sce-btn--outline:hover {
+  background: var(--sce-info-50);
+  border-color: var(--sce-link);
+}
+
+/* Badges -------------------------------------------------------------------- */
+.sce-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sce-spacing-1);
+  padding: var(--sce-spacing-1) var(--sce-spacing-3);
+  border-radius: var(--sce-radius-xl);
+  font-size: var(--sce-font-size-caption);
+  line-height: var(--sce-line-height-caption);
+  font-weight: 700;
+}
+.sce-badge--success {
+  background: var(--semantic-bg-success);
+  color: var(--sce-success);
+  border: 1px solid var(--sce-success-200);
+}
+.sce-badge--warning {
+  background: var(--semantic-bg-warn);
+  color: var(--sce-warning);
+  border: 1px solid var(--sce-warning-200);
+}
+.sce-badge--danger {
+  background: var(--semantic-bg-error);
+  color: var(--sce-danger);
+  border: 1px solid var(--sce-danger-200);
+}
+.sce-badge--info {
+  background: var(--semantic-bg-inform);
+  color: var(--sce-info);
+  border: 1px solid var(--sce-info-200);
+}
+
+/* Forms --------------------------------------------------------------------- */
+.sce-section-title {
+  margin: 0;
+  font-size: var(--sce-font-size-h2);
+  line-height: var(--sce-line-height-h2);
+  font-weight: 700;
+  color: var(--sce-text-primary);
+}
+.sce-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sce-spacing-5);
+}
+.sce-form__intro {
+  margin: var(--sce-spacing-2) 0 0;
+  font-size: var(--sce-font-size-sm);
+  line-height: var(--sce-line-height-sm);
+  color: var(--sce-text-secondary);
+}
+.sce-form__grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--sce-spacing-4);
+  align-items: end;
+}
+@media (max-width: 600px) {
+  .sce-form__grid {
+    grid-template-columns: 1fr;
+  }
+}
+.sce-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sce-spacing-2);
+}
+.sce-label {
+  font-size: var(--sce-font-size-sm);
+  line-height: var(--sce-line-height-sm);
+  font-weight: 600;
+  color: var(--sce-text-primary);
+}
+.sce-required {
+  color: var(--sce-danger);
+}
+.sce-input,
+.sce-select {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--sce-spacing-3) var(--sce-spacing-4);
+  border: 1px solid var(--sce-edison-light-gray-500);
+  border-radius: var(--sce-radius-md);
+  background: var(--sce-surface-primary);
+  font-family: var(--sce-font-sans);
+  font-size: var(--sce-font-size-body);
+  line-height: var(--sce-line-height-body);
+  color: var(--sce-text-primary);
+}
+.sce-input::placeholder {
+  color: var(--sce-edison-gray-400);
+}
+.sce-input:focus-visible,
+.sce-select:focus-visible {
+  border-color: var(--sce-link);
+}
+.sce-help {
+  font-size: var(--sce-font-size-caption);
+  line-height: var(--sce-line-height-caption);
+  color: var(--sce-text-secondary);
+}
+
+/* Callouts ------------------------------------------------------------------ */
+.sce-callout {
+  display: flex;
+  gap: var(--sce-spacing-3);
+  padding: var(--sce-spacing-4);
+  border: 1px solid var(--sce-edison-light-gray-300);
+  border-radius: var(--sce-radius-md);
+  background: var(--sce-surface-primary);
+}
+.sce-callout__icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--sce-text-secondary);
+}
+.sce-callout__title {
+  margin: 0 0 var(--sce-spacing-1);
+  font-size: var(--sce-font-size-h5);
+  line-height: var(--sce-line-height-h5);
+  font-weight: 700;
+  color: var(--sce-text-primary);
+}
+.sce-callout__body {
+  margin: 0;
+  font-size: var(--sce-font-size-sm);
+  line-height: var(--sce-line-height-sm);
+  color: var(--sce-text-secondary);
+}
+/* Caution (downed line / 911) */
+.sce-callout--warning {
+  background: var(--sce-warning-50);
+  border-color: var(--sce-warning-200);
+}
+.sce-callout--warning .sce-callout__icon {
+  color: var(--sce-warning);
+}
+/* Informational (medical baseline) */
+.sce-callout--info {
+  background: var(--sce-info-50);
+  border-color: var(--sce-info-100);
+}
+.sce-callout--info .sce-callout__title {
+  color: var(--sce-info-700);
+}
+.sce-callout--info .sce-callout__body {
+  color: var(--sce-info-700);
+}
+
+/* Lists & links ------------------------------------------------------------- */
+.sce-list {
+  margin: 0;
+  padding-left: var(--sce-spacing-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sce-spacing-2);
+}
+.sce-list li {
+  font-size: var(--sce-font-size-sm);
+  line-height: var(--sce-line-height-sm);
+  color: var(--sce-text-secondary);
+}
+.sce-link {
+  color: var(--sce-link);
+  text-decoration: none;
+}
+.sce-link:hover {
+  text-decoration: underline;
+}
+
+/* Icons --------------------------------------------------------------------
+   Inline an SVG (assets/icons/*.svg, stroke="currentColor") into a slot and it
+   fills the box and takes the slot's color. Tint with a .sce-ico--* class. */
+.sce-stat-card__icon svg,
+.sce-callout__icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.sce-icon-btn svg,
+.sce-avatar svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.sce-ico--brand {
+  color: var(--sce-goldenrod);
+}
+.sce-ico--info {
+  color: var(--sce-info);
+}
+.sce-ico--success {
+  color: var(--sce-success);
+}
+.sce-ico--danger {
+  color: var(--sce-danger);
+}
+.sce-ico--warning {
+  color: var(--sce-warning);
+}
+.sce-ico--muted {
+  color: var(--sce-edison-gray);
+}
+
+/* Spacing helpers (optional) ----------------------------------------------- */
+.sce-stack > * + * {
+  margin-top: var(--sce-spacing-6);
+}
+.sce-section {
+  padding-top: var(--sce-spacing-8);
+  padding-bottom: var(--sce-spacing-8);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .sce-btn {
+    transition: none;
+  }
+}

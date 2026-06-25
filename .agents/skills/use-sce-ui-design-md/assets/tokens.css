@@ -1,0 +1,538 @@
+/* SCE Design System 1.7 — Design Tokens (self-contained, stack-agnostic) */
+/* Plain CSS custom properties. Use in any stack: CSS, SCSS, React, Vue,
+   Svelte, Django/Jinja templates, etc. No build step or package required. */
+
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
+
+:root {
+  /* Font */
+  --sce-font-sans:
+    "Open Sans", system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif;
+
+  /* Color scales (50 lightest -> 900 darkest; base = DEFAULT) */
+  --sce-edison-yellow-50: #fffaec;
+  --sce-edison-yellow-100: #fff1c4;
+  --sce-edison-yellow-200: #ffeaa8;
+  --sce-edison-yellow-300: #fee080;
+  --sce-edison-yellow-400: #feda67;
+  --sce-edison-yellow-500: #fed141;
+  --sce-edison-yellow-600: #e7be3b;
+  --sce-edison-yellow-700: #b4942e;
+  --sce-edison-yellow-800: #8c7324;
+  --sce-edison-yellow-900: #6b581b;
+  --sce-edison-yellow: #fed141;
+  --sce-edison-green-50: #e6f0ed;
+  --sce-edison-green-100: #b0d0c8;
+  --sce-edison-green-200: #8ab9ae;
+  --sce-edison-green-300: #549889;
+  --sce-edison-green-400: #338572;
+  --sce-edison-green-500: #00664f;
+  --sce-edison-green-600: #005d48;
+  --sce-edison-green-700: #004838;
+  --sce-edison-green-800: #00382b;
+  --sce-edison-green-900: #002b21;
+  --sce-edison-green: #00664f;
+  --sce-edison-gray-50: #f1f1f1;
+  --sce-edison-gray-100: #d3d4d3;
+  --sce-edison-gray-200: #bdbfbe;
+  --sce-edison-gray-300: #9fa1a1;
+  --sce-edison-gray-400: #8d8f8e;
+  --sce-edison-gray-500: #707372;
+  --sce-edison-gray-600: #666968;
+  --sce-edison-gray-700: #505251;
+  --sce-edison-gray-800: #3e3f3f;
+  --sce-edison-gray-900: #2f3030;
+  --sce-edison-gray: #707372;
+  --sce-edison-black-50: #e7e8e9;
+  --sce-edison-black-100: #b5b7ba;
+  --sce-edison-black-200: #919598;
+  --sce-edison-black-300: #5f646a;
+  --sce-edison-black-400: #40464d;
+  --sce-edison-black-500: #101820;
+  --sce-edison-black-600: #0f161d;
+  --sce-edison-black-700: #0b1117;
+  --sce-edison-black-800: #090d12;
+  --sce-edison-black-900: #070a0d;
+  --sce-edison-black: #101820;
+  --sce-edison-cool-gray-50: #f7f7f7;
+  --sce-edison-cool-gray-100: #e7e7e7;
+  --sce-edison-cool-gray-200: #dbdcdc;
+  --sce-edison-cool-gray-300: #cbcccc;
+  --sce-edison-cool-gray-400: #c1c2c2;
+  --sce-edison-cool-gray-500: #b1b3b3;
+  --sce-edison-cool-gray-600: #a1a3a3;
+  --sce-edison-cool-gray-700: #7e7f7f;
+  --sce-edison-cool-gray-800: #616262;
+  --sce-edison-cool-gray-900: #4a4b4b;
+  --sce-edison-cool-gray: #b1b3b3;
+  --sce-edison-light-gray-50: #fbfbfb;
+  --sce-edison-light-gray-100: #f2f2f2;
+  --sce-edison-light-gray-200: #ececec;
+  --sce-edison-light-gray-300: #e3e3e3;
+  --sce-edison-light-gray-400: #dddddd;
+  --sce-edison-light-gray-500: #d5d5d5;
+  --sce-edison-light-gray-600: #c2c2c2;
+  --sce-edison-light-gray-700: #979797;
+  --sce-edison-light-gray-800: #757575;
+  --sce-edison-light-gray-900: #595959;
+  --sce-edison-light-gray: #d5d5d5;
+  --sce-edison-heather-50: #fefefe;
+  --sce-edison-heather-100: #fcfcfc;
+  --sce-edison-heather-200: #fafafa;
+  --sce-edison-heather-300: #f8f8f8;
+  --sce-edison-heather-400: #f7f7f7;
+  --sce-edison-heather-500: #f5f5f5;
+  --sce-edison-heather-600: #dfdfdf;
+  --sce-edison-heather-700: #aeaeae;
+  --sce-edison-heather-800: #878787;
+  --sce-edison-heather-900: #676767;
+  --sce-edison-heather: #f5f5f5;
+  --sce-edison-pewter-50: #eeeeef;
+  --sce-edison-pewter-100: #cacbcc;
+  --sce-edison-pewter-200: #b0b1b3;
+  --sce-edison-pewter-300: #8c8e90;
+  --sce-edison-pewter-400: #75787b;
+  --sce-edison-pewter-500: #53565a;
+  --sce-edison-pewter-600: #4c4e52;
+  --sce-edison-pewter-700: #3b3d40;
+  --sce-edison-pewter-800: #2e2f32;
+  --sce-edison-pewter-900: #232426;
+  --sce-edison-pewter: #53565a;
+  --sce-goldenrod-50: #fef7e9;
+  --sce-goldenrod-100: #fae7bb;
+  --sce-goldenrod-200: #f8dc9a;
+  --sce-goldenrod-300: #f5cc6c;
+  --sce-goldenrod-400: #f3c24f;
+  --sce-goldenrod-500: #f0b323;
+  --sce-goldenrod-600: #daa320;
+  --sce-goldenrod-700: #aa7f19;
+  --sce-goldenrod-800: #846213;
+  --sce-goldenrod-900: #654b0f;
+  --sce-goldenrod: #f0b323;
+  --sce-kiwi-50: #f2f9e9;
+  --sce-kiwi-100: #d5ebba;
+  --sce-kiwi-200: #c1e198;
+  --sce-kiwi-300: #a5d36a;
+  --sce-kiwi-400: #93cb4d;
+  --sce-kiwi-500: #78be20;
+  --sce-kiwi-600: #6dad1d;
+  --sce-kiwi-700: #558717;
+  --sce-kiwi-800: #426912;
+  --sce-kiwi-900: #32500d;
+  --sce-kiwi: #78be20;
+  --sce-leaf-50: #f0f4e8;
+  --sce-leaf-100: #cfdcb8;
+  --sce-leaf-200: #b8cb96;
+  --sce-leaf-300: #98b366;
+  --sce-leaf-400: #84a449;
+  --sce-leaf-500: #658d1b;
+  --sce-leaf-600: #5c8019;
+  --sce-leaf-700: #486413;
+  --sce-leaf-800: #384e0f;
+  --sce-leaf-900: #2a3b0b;
+  --sce-leaf: #658d1b;
+  --sce-margarita-50: #fbfcec;
+  --sce-margarita-100: #f1f5c5;
+  --sce-margarita-200: #ebf0a9;
+  --sce-margarita-300: #e2ea82;
+  --sce-margarita-400: #dce569;
+  --sce-margarita-500: #d3df44;
+  --sce-margarita-600: #c0cb3e;
+  --sce-margarita-700: #969e30;
+  --sce-margarita-800: #747b25;
+  --sce-margarita-900: #595e1d;
+  --sce-margarita: #d3df44;
+  --sce-pacific-50: #e6f6fc;
+  --sce-pacific-100: #b0e4f5;
+  --sce-pacific-200: #8ad7f1;
+  --sce-pacific-300: #54c5ea;
+  --sce-pacific-400: #33bae6;
+  --sce-pacific-500: #00a9e0;
+  --sce-pacific-600: #009acc;
+  --sce-pacific-700: #00789f;
+  --sce-pacific-800: #005d7b;
+  --sce-pacific-900: #00475e;
+  --sce-pacific: #00a9e0;
+  --sce-peacock-50: #e6eff0;
+  --sce-peacock-100: #b0ced1;
+  --sce-peacock-200: #8ab7ba;
+  --sce-peacock-300: #54969b;
+  --sce-peacock-400: #338187;
+  --sce-peacock-500: #006269;
+  --sce-peacock-600: #005960;
+  --sce-peacock-700: #00464b;
+  --sce-peacock-800: #00363a;
+  --sce-peacock-900: #00292c;
+  --sce-peacock: #006269;
+  --sce-plum-50: #f1e9ee;
+  --sce-plum-100: #d3bacb;
+  --sce-plum-200: #be99b2;
+  --sce-plum-300: #a16b8e;
+  --sce-plum-400: #8e4e79;
+  --sce-plum-500: #722257;
+  --sce-plum-600: #681f4f;
+  --sce-plum-700: #51183e;
+  --sce-plum-800: #3f1330;
+  --sce-plum-900: #300e25;
+  --sce-plum: #722257;
+  --sce-sage-50: #f6f8f8;
+  --sce-sage-100: #e3e9ea;
+  --sce-sage-200: #d6dedf;
+  --sce-sage-300: #c3cfd1;
+  --sce-sage-400: #b7c5c8;
+  --sce-sage-500: #a5b7ba;
+  --sce-sage-600: #96a7a9;
+  --sce-sage-700: #758284;
+  --sce-sage-800: #5b6566;
+  --sce-sage-900: #454d4e;
+  --sce-sage: #a5b7ba;
+  --sce-seaglass-50: #f0fafa;
+  --sce-seaglass-100: #d2eeee;
+  --sce-seaglass-200: #bce6e6;
+  --sce-seaglass-300: #9ddbdb;
+  --sce-seaglass-400: #8ad4d4;
+  --sce-seaglass-500: #6dc9c9;
+  --sce-seaglass-600: #63b7b7;
+  --sce-seaglass-700: #4d8f8f;
+  --sce-seaglass-800: #3c6f6f;
+  --sce-seaglass-900: #2e5454;
+  --sce-seaglass: #6dc9c9;
+  --sce-sherbet-50: #fff7ed;
+  --sce-sherbet-100: #fee7c8;
+  --sce-sherbet-200: #fddbad;
+  --sce-sherbet-300: #fcca87;
+  --sce-sherbet-400: #fcc070;
+  --sce-sherbet-500: #fbb04c;
+  --sce-sherbet-600: #e4a045;
+  --sce-sherbet-700: #b27d36;
+  --sce-sherbet-800: #8a612a;
+  --sce-sherbet-900: #694a20;
+  --sce-sherbet: #fbb04c;
+  --sce-success-50: #e7f2ec;
+  --sce-success-100: #b5d7c3;
+  --sce-success-200: #91c4a6;
+  --sce-success-300: #5fa97e;
+  --sce-success-400: #409865;
+  --sce-success-500: #107e3e;
+  --sce-success-600: #0f7338;
+  --sce-success-700: #0b592c;
+  --sce-success-800: #094522;
+  --sce-success-900: #07351a;
+  --sce-success: #107e3e;
+  --sce-danger-50: #f8e6e6;
+  --sce-danger-100: #eab0b0;
+  --sce-danger-200: #e08a8a;
+  --sce-danger-300: #d15454;
+  --sce-danger-400: #c93333;
+  --sce-danger-500: #bb0000;
+  --sce-danger-600: #aa0000;
+  --sce-danger-700: #850000;
+  --sce-danger-800: #670000;
+  --sce-danger-900: #4f0000;
+  --sce-danger: #bb0000;
+  --sce-warning-50: #fcf1e7;
+  --sce-warning-100: #f5d2b4;
+  --sce-warning-200: #f0bc8f;
+  --sce-warning-300: #ea9e5c;
+  --sce-warning-400: #e58b3d;
+  --sce-warning-500: #df6e0c;
+  --sce-warning-600: #cb640b;
+  --sce-warning-700: #9e4e09;
+  --sce-warning-800: #7b3d07;
+  --sce-warning-900: #5e2e05;
+  --sce-warning: #df6e0c;
+  --sce-info-50: #e6eefb;
+  --sce-info-100: #b0cbf1;
+  --sce-info-200: #8ab2ea;
+  --sce-info-300: #548ee1;
+  --sce-info-400: #3379db;
+  --sce-info-500: #0057d2;
+  --sce-info-600: #004fbf;
+  --sce-info-700: #003e95;
+  --sce-info-800: #003074;
+  --sce-info-900: #002558;
+  --sce-info: #0057d2;
+  --sce-brand: #fed141;
+  --sce-brand-foreground: #101820;
+  --sce-surface-primary: #ffffff;
+  --sce-surface-secondary: #fafafa;
+  --sce-surface-tertiary: #f2f2f2;
+  --sce-text-primary: #101820;
+  --sce-text-secondary: #53565a;
+  --sce-text-black: #070a0d;
+  --sce-link: #1a76c5;
+
+  /* Spacing (4px grid) */
+  --sce-spacing-1: 4px;
+  --sce-spacing-2: 8px;
+  --sce-spacing-3: 12px;
+  --sce-spacing-4: 16px;
+  --sce-spacing-5: 20px;
+  --sce-spacing-6: 24px;
+  --sce-spacing-8: 32px;
+  --sce-spacing-10: 40px;
+  --sce-spacing-12: 48px;
+  --sce-spacing-16: 64px;
+
+  /* Border radius */
+  --sce-radius-sm: 4px;
+  --sce-radius-md: 8px;
+  --sce-radius-lg: 16px;
+  --sce-radius-xl: 32px;
+
+  /* Elevation / shadow */
+  --sce-shadow-xxs: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  --sce-shadow-xs: 1px 2px 4px 0px rgba(0, 0, 0, 0.1);
+  --sce-shadow-sm: 2px 3px 10px 2px rgba(0, 0, 0, 0.15);
+  --sce-shadow-md: 0px 32px 64px -12px rgba(0, 0, 0, 0.14);
+  --sce-shadow-lg: 4px 24px 28px -4px rgba(0, 0, 0, 0.08);
+  --sce-shadow-xl: 3px 27px 51px -12px rgba(0, 0, 0, 0.18);
+  --sce-shadow-xxl: 0px 32px 64px -12px rgba(0, 0, 0, 0.14);
+
+  /* Type scale */
+  --sce-font-size-xs: 12px;
+  --sce-line-height-xs: 20px;
+  --sce-font-size-caption: 12px;
+  --sce-line-height-caption: 20px;
+  --sce-font-size-sm: 14px;
+  --sce-line-height-sm: 20px;
+  --sce-font-size-body: 16px;
+  --sce-line-height-body: 24px;
+  --sce-font-size-base: 16px;
+  --sce-line-height-base: 24px;
+  --sce-font-size-subtitle: 18px;
+  --sce-line-height-subtitle: 24px;
+  --sce-font-size-md: 18px;
+  --sce-line-height-md: 26px;
+  --sce-font-size-h3: 20px;
+  --sce-line-height-h3: 28px;
+  --sce-font-size-lg: 20px;
+  --sce-line-height-lg: 28px;
+  --sce-font-size-h4: 18px;
+  --sce-line-height-h4: 26px;
+  --sce-font-size-h5: 16px;
+  --sce-line-height-h5: 24px;
+  --sce-font-size-h6: 16px;
+  --sce-line-height-h6: 24px;
+  --sce-font-size-h2: 24px;
+  --sce-line-height-h2: 32px;
+  --sce-font-size-xl: 24px;
+  --sce-line-height-xl: 32px;
+  --sce-font-size-2xl: 32px;
+  --sce-line-height-2xl: 40px;
+  --sce-font-size-h1: 40px;
+  --sce-line-height-h1: 48px;
+  --sce-font-size-3xl: 40px;
+  --sce-line-height-3xl: 48px;
+}
+
+/* Tailwind-preset compatibility: shadcn semantic + component variables
+   required by assets/tailwind.preset.js. Copied from the design system. */
+:root {
+  /* =========================================================================
+  SCE Design System 1.7 — CSS Custom Properties
+  Tokens sourced from Figma: SCE - Design System 1.7
+  ========================================================================= */
+
+  /* --- Font tokens --- */
+  --font-family: "Open Sans", system-ui, -apple-system, sans-serif;
+  --font-size-xs: 12px;
+  --font-size-sm: 16px;
+  --font-size-med: 18px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --font-size-2xl: 32px;
+  --font-size-3xl: 40px;
+  --font-line-height-xs: 20px;
+  --font-line-height-sm: 20px;
+  --font-line-height-sm-plus: 22px;
+  --font-line-height-med: 24px;
+  --font-line-height-med-plus: 26px;
+  --font-line-height-lg: 28px;
+  --font-line-height-xl: 32px;
+  --font-line-height-2xl: 40px;
+  --font-line-height-3xl: 48px;
+  --font-letter-spacing-sm: 0px;
+  --font-letter-spacing-h1: 3px;
+
+  /* --- Color tokens — Primary --- */
+  --color-primary-edison-yellow: #fed141;
+  --color-primary-edison-green: #00664f;
+  --color-primary-edison-gray: #707372;
+
+  /* --- Color tokens — Edison Yellow Scale --- */
+  --color-edison-yellow-50: #fffaec;
+  --color-edison-yellow-100: #fff1c4;
+  --color-edison-yellow-200: #ffe899;
+  --color-edison-yellow-300: #fee080;
+  --color-edison-yellow-400: #ffd75e;
+  --color-edison-yellow-500: #fed141;
+  --color-edison-yellow-600: #e7be3b;
+  --color-edison-yellow-700: #b4942e;
+  --color-edison-yellow-800: #8a7223;
+  --color-edison-yellow-900: #5e4e18;
+
+  /* --- Color tokens — Neutral --- */
+  --color-neutral-edison-black: #101820;
+  --color-neutral-edison-heather: #f5f5f5;
+  --color-neutral-edison-light-gray-50: #fbfbfb;
+
+  /* --- Color tokens — Accent --- */
+  --color-accent-sage: #a5b7ba;
+  --color-accent-goldenrod: #f0b323;
+  --color-accent-kiwi: #78be20;
+  --color-accent-leaf: #658d1b;
+
+  /* --- Text colors --- */
+  --text-primary: #101820;
+  --text-secondary: #53565a;
+  --text-black: #070a0d;
+
+  /* --- Spacing tokens (4px base) --- */
+  --spacing-x1: 4px;
+  --spacing-x2: 8px;
+  --spacing-x3: 12px;
+  --spacing-x4: 16px;
+  --spacing-x5: 20px;
+  --spacing-x6: 24px;
+  --spacing-x8: 32px;
+  --spacing-x10: 40px;
+  --spacing-x12: 48px;
+  --spacing-x16: 64px;
+
+  /* --- Border radius tokens --- */
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 16px;
+  --border-radius-xl: 32px;
+
+  /* --- Shadow / Elevation tokens (Figma Design System 1.7) --- */
+  --shadow-xxs: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  --shadow-xs: 1px 2px 4px 0px rgba(0, 0, 0, 0.1);
+  --shadow-sm: 2px 3px 10px 2px rgba(0, 0, 0, 0.15);
+  --shadow-md: 0px 32px 64px -12px rgba(0, 0, 0, 0.14);
+  --shadow-lg: 4px 24px 28px -4px rgba(0, 0, 0, 0.08);
+  --shadow-xl: 3px 27px 51px -12px rgba(0, 0, 0, 0.18);
+  --shadow-xxl: 0px 32px 64px -12px rgba(0, 0, 0, 0.14);
+
+  /* --- Shadcn-compatible semantic tokens (light theme) --- */
+  --background: 0 0% 100%;
+  --foreground: 210 29% 10%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 210 29% 10%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 210 29% 10%;
+
+  --primary: 44 98% 63%;
+  --primary-foreground: 210 29% 10%;
+
+  --secondary: 0 0% 96%;
+  --secondary-foreground: 210 29% 10%;
+
+  --muted: 0 0% 96%;
+  --muted-foreground: 213 9% 47%;
+
+  --accent: 192 12% 69%;
+  --accent-foreground: 210 29% 10%;
+
+  --destructive: 0 100% 37%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 0 0% 84%;
+  --input: 0 0% 84%;
+  --ring: 44 98% 63%;
+
+  --radius: 0.5rem;
+
+  --sidebar-background: 0 0% 98%;
+  --sidebar-foreground: 240 5.3% 26.1%;
+  --sidebar-primary: 240 5.9% 10%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 240 4.8% 95.9%;
+  --sidebar-accent-foreground: 240 5.9% 10%;
+  --sidebar-border: 220 13% 91%;
+  --sidebar-ring: 44 98% 63%;
+
+  /* --- Semantic Label Colors (Status Badges) — from Alert Color Scale --- */
+  --semantic-label-success: #107e3e; /* Alert/Success-500 */
+  --semantic-label-error: #bb0000; /* Alert/Error-500 */
+  --semantic-label-warn: #df6e0c; /* Alert/Warn-500 */
+  --semantic-label-inform: #0057d2; /* Alert/Inform-500 */
+  --semantic-label-pewter: #53565a; /* Edison-Pewter-500 */
+
+  /* --- Light Background Colors for Badges --- */
+  --semantic-bg-success: rgba(16, 126, 62, 0.1); /* Alert/Success */
+  --semantic-bg-error: rgba(187, 0, 0, 0.1); /* Alert/Error */
+  --semantic-bg-warn: rgba(223, 110, 12, 0.1); /* Alert/Warn */
+  --semantic-bg-inform: rgba(0, 87, 210, 0.1); /* Alert/Inform */
+  --semantic-bg-pewter: rgba(83, 86, 90, 0.1); /* Edison-Pewter */
+
+  /* --- Table Component Colors --- */
+  --table-header-bg: #00789f; /* Semantic/Scale/Pacific-700 */
+  --table-header-text: #ffffff; /* White */
+  --table-row-border: #758284; /* Semantic/Scale/Sage-700 */
+  --table-row-text: #101820; /* Text/Primary */
+
+  /* --- Tooltip Component Colors (Figma C13) --- */
+  --tooltip-bg: #fff7ed; /* Color Scale/Sherbet/sherbet-50 */
+  --tooltip-text: #101820; /* Text/Primary */
+  --tooltip-link: #1a76c5; /* Text/Link */
+  --tooltip-arrow-fill: #fff7ed; /* Matches bg */
+
+  /* --- Button tokens — Figma Design System 1.7 --- */
+  --button-default-primary: rgb(254, 209, 65); /* #FED141 — Primary button background */
+  --button-background-animating: rgb(240, 179, 35); /* Gradient start color for animations */
+  --button-gradient-start: rgb(240, 179, 35);
+  --button-gradient-end: rgb(254, 209, 65);
+  --button-hover-start: rgb(230, 169, 25);
+  --button-hover-end: rgb(244, 199, 55);
+  --button-active-start: rgb(220, 159, 15);
+  --button-active-end: rgb(234, 189, 45);
+
+  /* --- Global Header Gradient Overlay (Figma: Surface/Gradients node 256-1574) --- */
+  --gradient-blue-1: rgba(13, 48, 91, 0.9); /* 0%   — dark navy */
+  --gradient-blue-2: rgba(19, 53, 91, 0.6); /* 40%  — mid navy */
+  --gradient-blue-3: rgba(14, 43, 78, 0.3); /* 70%  — light navy */
+  --gradient-blue-4: rgba(15, 43, 81, 0); /* 100% — transparent */
+}
+
+.dark {
+  --background: 210 29% 10%;
+  --foreground: 0 0% 96%;
+
+  --card: 210 29% 10%;
+  --card-foreground: 0 0% 96%;
+
+  --popover: 210 29% 10%;
+  --popover-foreground: 0 0% 96%;
+
+  --primary: 44 98% 63%;
+  --primary-foreground: 210 29% 10%;
+
+  --secondary: 210 17% 18%;
+  --secondary-foreground: 0 0% 96%;
+
+  --muted: 210 17% 18%;
+  --muted-foreground: 213 9% 65%;
+
+  --accent: 192 12% 40%;
+  --accent-foreground: 0 0% 96%;
+
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 210 17% 18%;
+  --input: 210 17% 18%;
+  --ring: 44 98% 63%;
+
+  --sidebar-background: 240 5.9% 10%;
+  --sidebar-foreground: 240 4.8% 95.9%;
+  --sidebar-primary: 44 98% 63%;
+  --sidebar-primary-foreground: 210 29% 10%;
+  --sidebar-accent: 240 3.7% 15.9%;
+  --sidebar-accent-foreground: 240 4.8% 95.9%;
+  --sidebar-border: 240 3.7% 15.9%;
+  --sidebar-ring: 44 98% 63%;
+}
